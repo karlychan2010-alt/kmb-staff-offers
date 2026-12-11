@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幸福稻禾能量飯 | 銳港合營有限公司</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Microsoft JhengHei','PingFang SC','Helvetica Neue',sans-serif;background:#f7f3ec;color:#3a2e1f;line-height:1.6}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+  /* ===== HEADER ===== */
+  header{background:linear-gradient(135deg,#3a6b35,#5a8c48);color:#fff;padding:20px 0;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:rgba(255,255,255,.06);border-radius:50%}
+  header::after{content:"";position:absolute;bottom:-60px;left:-60px;width:180px;height:180px;background:rgba(255,255,255,.04);border-radius:50%}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+  .brand h1{font-size:26px;letter-spacing:2px;display:flex;align-items:center;gap:8px}
+  .brand .grain{font-size:28px}
+  .brand .sub{font-size:13px;opacity:.85;margin-top:2px}
+  .company{text-align:right;font-size:13px;opacity:.85}
+
+  /* ===== HOTLINE BAR ===== */
+  .hotline-bar{display:block;background:#0f1418;color:#e9edef;text-align:center;padding:26px 20px 24px;cursor:pointer;transition:background .25s;border-bottom:1px solid #22282d;text-decoration:none}
+  .hotline-bar:hover{background:#161c22;color:#e9edef}
+  .hotline-bar .label{font-size:14px;letter-spacing:2px;color:#b9c3c9}
+  .hotline-bar .number{font-size:34px;font-weight:bold;letter-spacing:4px;margin-top:6px;color:#fff}
+  .hotline-bar .number .tel-ico{margin-right:8px}
+  .hotline-bar .tap{font-size:12.5px;color:#7c878e;margin-top:6px}
+
+  /* ===== WHATSAPP SECTION ===== */
+  .wa-section{background:#0f1418;padding:34px 20px 30px;text-align:center;color:#e9edef}
+  .wa-title{font-size:24px;font-weight:bold;letter-spacing:1px;margin-bottom:20px;color:#fff}
+  .wa-btn{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:#0f1418;text-decoration:none;padding:20px 46px;border-radius:60px;font-size:24px;font-weight:bold;letter-spacing:1px;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 0 0 0 rgba(37,211,102,.55)}
+  .wa-btn:hover{background:#20bd5a;transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.35)}
+  .wa-btn .wa-ico{font-size:26px;line-height:1}
+  .wa-contact{margin-top:20px;font-size:17px;color:#b9c3c9}
+  .wa-contact b{color:#25D366;font-weight:bold;letter-spacing:1px}
+  .wa-contact a{color:#25D366;text-decoration:none;font-weight:bold;letter-spacing:1px}
+  .wa-contact a:hover{text-decoration:underline}
+  .wa-note{font-size:12px;color:#7c878e;margin-top:10px}
+
+  /* ===== FOOTER ===== */
+  footer{background:#0f1418;color:#8d979e;text-align:center;padding:22px 20px 26px;font-size:12.5px;line-height:1.9;margin-bottom:60px;border-top:1px solid #22282d}
+  footer .co{color:#b9c3c9;font-weight:bold;font-size:13px;margin-bottom:6px}
+
+  /* ===== SLOGAN ===== */
+  .slogan{text-align:center;padding:30px 0 10px}
+  .slogan .big{font-size:22px;color:#3a6b35;font-weight:bold;letter-spacing:3px}
+  .slogan .small{font-size:14px;color:#8a7a5e;margin-top:4px}
+
+  /* ===== ORDER INFO ===== */
+  .order-info{background:#fff;border-radius:14px;padding:24px 28px;margin:10px 0 30px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .order-info h3{font-size:16px;color:#3a6b35;font-weight:bold;margin-bottom:16px;display:flex;align-items:center;gap:6px}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .info-item{display:flex;gap:10px;align-items:flex-start}
+  .info-item .ico{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#eef4ea;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .info-item .txt{font-size:13px;color:#4a4030;line-height:1.5}
+  .info-item .txt b{color:#3a6b35}
+
+  @media(max-width:560px){
+    .order-info{padding:18px 16px}
+    .info-grid{grid-template-columns:1fr}
+  }
+
+  /* ===== MENU GRID ===== */
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:20px 0 40px}
+
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.07);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+
+  .card-img-wrap{width:100%;height:180px;overflow:hidden;background:#efe9de}
+  .card-img{width:100%;height:100%;object-fit:cover;display:block}
+  .card-body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+  .card-letter{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:#3a6b35;color:#fff;font-weight:bold;font-size:16px;margin-bottom:8px}
+  .card-name-zh{font-size:17px;font-weight:bold;color:#3a2e1f;line-height:1.4}
+  .card-name-en{font-size:12px;color:#9a8a6e;margin:2px 0 8px}
+
+  .card-nutri{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+  .nutri-tag{background:#f0ede5;border-radius:6px;padding:3px 8px;font-size:11px;color:#6a5d40}
+  .nutri-tag b{color:#3a6b35}
+
+  .card-actions{margin-top:auto;padding-top:10px;border-top:1px solid #f0ede5}
+  .order-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .price{font-size:18px;font-weight:bold;color:#e87d2d}
+
+  .btn{border:none;border-radius:8px;padding:9px 24px;font-size:14px;font-weight:bold;cursor:pointer;transition:background .2s;font-family:inherit}
+  .btn-buy{background:#e87d2d;color:#fff}
+  .btn-buy:hover{background:#d96e1f}
+  .btn-buy.added{background:#5a8c48}
+
+  /* ===== QTY STEPPER ===== */
+  .qty-stepper{display:none;align-items:center;gap:0;margin-top:10px}
+  .qty-stepper.show{display:flex}
+  .qty-stepper .qbtn{width:34px;height:34px;border:none;border-radius:8px;background:#e87d2d;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;line-height:1;transition:background .2s;font-family:inherit;display:flex;align-items:center;justify-content:center}
+  .qty-stepper .qbtn:hover{background:#d96e1f}
+  .qty-stepper .qbtn:disabled{background:#ccc;cursor:not-allowed}
+  .qty-stepper .qval{min-width:44px;text-align:center;font-size:18px;font-weight:bold;color:#3a2e1f}
+  .qty-stepper .qunit{font-size:12px;color:#9a8a6e;margin-left:2px}
+
+  /* ===== SUMMARY BAR ===== */
+  .summary-bar{position:fixed;bottom:0;left:0;right:0;background:#3a2e1f;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;z-index:100;transform:translateY(100%);transition:transform .3s ease}
+  .summary-bar.show{transform:translateY(0)}
+  .summary-bar .info{font-size:14px}
+  .summary-bar .info b{color:#ffc107;font-size:16px}
+  .summary-bar .wa-quick{background:#25D366;color:#0f1418;text-decoration:none;padding:10px 24px;border-radius:8px;font-size:16px;font-weight:bold;white-space:nowrap}
+  .summary-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* ===== FOOTER ===== */
+  footer{background:#2a2117;color:#a89878;text-align:center;padding:20px;font-size:12px;margin-bottom:60px}
+  footer .co{color:#c8b888;font-weight:bold;font-size:13px;margin-bottom:4px}
+
+
+  @media(max-width:560px){
+    .header-inner{flex-direction:column;text-align:center}
+    .company{text-align:center}
+    .hotline-bar .number{font-size:27px;letter-spacing:3px}
+    .menu-grid{grid-template-columns:1fr}
+    .summary-bar{flex-direction:column;gap:10px;padding:10px}
+    .summary-bar .wa-quick{width:100%;text-align:center;padding:10px 12px}
+    .summary-actions{width:100%;flex-direction:column}
+    .wa-btn{font-size:19px;padding:16px 30px;width:100%;justify-content:center}
+    .wa-title{font-size:20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap header-inner">
+    <div class="brand">
+      <h1><span class="grain">🌾</span>幸福稻禾能量飯</h1>
+      <div class="sub">每日新鮮・能量滿滿</div>
+    </div>
+    <div class="company">
+      銳港合營有限公司
+    </div>
+  </div>
+</header>
+
+<!-- HOTLINE -->
+<a class="hotline-bar" href="https://wa.me/85268198761" target="_blank" rel="noopener">
+  <div class="label">📱 WhatsApp 訂餐</div>
+  <div class="number"><span class="tel-ico">📱</span>6819 8761</div>
+  <div class="tap">點擊即可落單</div>
+</a>
+
+<!-- SLOGAN -->
+<div class="wrap slogan">
+  <div class="big">選擇你的能量餐</div>
+  <div class="small">A 至 F 餐，點「買」選擇數量，再點一次取消</div>
+</div>
+
+<!-- ORDER INFO -->
+<div class="wrap">
+  <div class="order-info">
+    <h3>📋 訂購須知</h3>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="ico">📦</div>
+        <div class="txt">混款每次最少 <b>15 盒</b> 起訂</div>
+      </div>
+      <div class="info-item">
+        <div class="ico">⏰</div>
+        <div class="txt">需提前 <b>72 小時</b> 下單</div>
+      </div>
+      <div class="info-item">
+        <div class="ico">🧊</div>
+        <div class="txt">飯盒需保持 <b>0–4°C</b> 冷藏</div>
+      </div>
+      <div class="info-item">
+        <div class="ico">📅</div>
+        <div class="txt">保質期 <b>48 小時</b>（由收貨起計算）</div>
+      </div>
+      <div class="info-item">
+        <div class="ico">🔥</div>
+        <div class="txt">家用微波爐約 <b>800W</b>，預熱約 <b>4 分半鐘</b></div>
+      </div>
+      <div class="info-item">
+        <div class="ico">🔄</div>
+        <div class="txt">每 <b>14 天</b> 菜單更新</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="wrap">
+  <div class="menu-grid" id="menuGrid">
+
+    <!-- A -->
+    <div class="card" data-id="A">
+      <div class="card-img-wrap"><img class="card-img" src="bowl/A.jpg" alt="A餐"></div>
+      <div class="card-body">
+        <span class="card-letter">A</span>
+        <div class="card-name-zh">韓國泡菜烤牛肉飯</div>
+        <div class="card-name-en">Korean Kimchi Grilled Beef Rice</div>
+        <div class="card-nutri">
+          <span class="nutri-tag">淨重 <b>465</b> g</span>
+          <span class="nutri-tag">卡路里 <b>368</b> kcal</span>
+        </div>
+        <div class="card-actions">
+          <div class="order-row">
+            <span class="price">$60</span>
+            <button class="btn btn-buy" onclick="toggleOrder('A',this)">買</button>
+          </div>
+          <div class="qty-stepper" id="qty-A">
+            <button class="qbtn" onclick="changeQty('A',-1)">−</button>
+            <span class="qval" id="qval-A">1</span><span class="qunit">盒</span>
+            <button class="qbtn" onclick="changeQty('A',1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="card" data-id="B">
+      <div class="card-img-wrap"><img class="card-img" src="bowl/B.jpg" alt="B餐"></div>
+      <div class="card-body">
+        <span class="card-letter">B</span>
+        <div class="card-name-zh">能量三文魚能量碗</div>
+        <div class="card-name-en">Pan-Seared Salmon Energy Bowl</div>
+        <div class="card-nutri">
+          <span class="nutri-tag">淨重 <b>441</b> g</span>
+          <span class="nutri-tag">卡路里 <b>465</b> kcal</span>
+          <span class="nutri-tag">蛋白質 <b>41</b> g</span>
+        </div>
+        <div class="card-actions">
+          <div class="order-row">
+            <span class="price">$65</span>
+            <button class="btn btn-buy" onclick="toggleOrder('B',this)">買</button>
+          </div>
+          <div class="qty-stepper" id="qty-B">
+            <button class="qbtn" onclick="changeQty('B',-1)">−</button>
+            <span class="qval" id="qval-B">1</span><span class="qunit">盒</span>
+            <button class="qbtn" onclick="changeQty('B',1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="card" data-id="C">
+      <div class="card-img-wrap"><img class="card-img" src="bowl/C.jpg" alt="C餐"></div>
+      <div class="card-body">
+        <span class="card-letter">C</span>
+        <div class="card-name-zh">照燒牛胸肉能量碗</div>
+        <div class="card-name-en">Braised Beef Short Rib Energy Bowl</div>
+        <div class="card-nutri">
+          <span class="nutri-tag">淨重 <b>441</b> g</span>
+          <span class="nutri-tag">卡路里 <b>435</b> kcal</span>
+          <span class="nutri-tag">蛋白質 <b>44</b> g</span>
+        </div>
+        <div class="card-actions">
+          <div class="order-row">
+            <span class="price">$65</span>
+            <button class="btn btn-buy" onclick="toggleOrder('C',this)">買</button>
+          </div>
+          <div class="qty-stepper" id="qty-C">
+            <button class="qbtn" onclick="changeQty('C',-1)">−</button>
+            <span class="qval" id="qval-C">1</span><span class="qunit">盒</span>
+            <button class="qbtn" onclick="changeQty('C',1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D -->
+    <div class="card" data-id="D">
+      <div class="card-img-wrap"><img class="card-img" src="bowl/D.jpg" alt="D餐"></div>
+      <div class="card-body">
+        <span class="card-letter">D</span>
+        <div class="card-name-zh">照燒雞腿排飯</div>
+        <div class="card-name-en">Teriyaki Chicken Thigh Rice</div>
+        <div class="card-nutri">
+          <span class="nutri-tag">淨重 <b>441</b> g</span>
+          <span class="nutri-tag">卡路里 <b>423</b> kcal</span>
+        </div>
+        <div class="card-actions">
+          <div class="order-row">
+            <span class="price">$55</span>
+            <button class="btn btn-buy" onclick="toggleOrder('D',this)">買</button>
+          </div>
+          <div class="qty-stepper" id="qty-D">
+            <button class="qbtn" onclick="changeQty('D',-1)">−</button>
+            <span class="qval" id="qval-D">1</span><span class="qunit">盒</span>
+            <button class="qbtn" onclick="changeQty('D',1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- E -->
+    <div class="card" data-id="E">
+      <div class="card-img-wrap"><img class="card-img" src="bowl/E.jpg" alt="E餐"></div>
+      <div class="card-body">
+        <span class="card-letter">E</span>
+        <div class="card-name-zh">黑椒豬扒牛仔骨能量飯</div>
+        <div class="card-name-en">Black Pepper Pork Chop & Short Rib Rice</div>
+        <div class="card-nutri">
+          <span class="nutri-tag">淨重 <b>466</b> g</span>
+          <span class="nutri-tag">卡路里 <b>515</b> kcal</span>
+          <span class="nutri-tag">蛋白質 <b>46</b> g</span>
+        </div>
+        <div class="card-actions">
+          <div class="order-row">
+            <span class="price">$60</span>
+            <button class="btn btn-buy" onclick="toggleOrder('E',this)">買</button>
+          </div>
+          <div class="qty-stepper" id="qty-E">
+            <button class="qbtn" onclick="changeQty('E',-1)">−</button>
+            <span class="qval" id="qval-E">1</span><span class="qunit">盒</span>
+            <button class="qbtn" onclick="changeQty('E',1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F -->
+    <div class="card" data-id="F">
+      <div class="card-img-wrap"><img class="card-img" src="bowl/F.jpg" alt="F餐"></div>
+      <div class="card-body">
+        <span class="card-letter">F</span>
+        <div class="card-name-zh">和風照燒雞髀能量飯</div>
+        <div class="card-name-en">Japanese Teriyaki Chicken Leg Rice</div>
+        <div class="card-nutri">
+          <span class="nutri-tag">淨重 <b>420</b> g</span>
+          <span class="nutri-tag">卡路里 <b>375</b> kcal</span>
+        </div>
+        <div class="card-actions">
+          <div class="order-row">
+            <span class="price">$50</span>
+            <button class="btn btn-buy" onclick="toggleOrder('F',this)">買</button>
+          </div>
+          <div class="qty-stepper" id="qty-F">
+            <button class="qbtn" onclick="changeQty('F',-1)">−</button>
+            <span class="qval" id="qval-F">1</span><span class="qunit">盒</span>
+            <button class="qbtn" onclick="changeQty('F',1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUMMARY BAR -->
+<div class="summary-bar" id="summaryBar">
+  <div class="info">
+    已選 <b id="selCount">0</b> 盒　|　合計 <b id="selTotal">$0</b>
+  </div>
+  <div class="summary-actions">
+    <a href="https://wa.me/85268198761" id="waQuick" target="_blank" rel="noopener" class="wa-quick">📱 WhatsApp 落單</a>
+  </div>
+</div>
+
+<!-- WHATSAPP ORDER -->
+<div class="wa-section">
+  <div class="wa-title">WhatsApp 落單</div>
+  <a class="wa-btn" id="waBtn" href="https://wa.me/85268198761" target="_blank" rel="noopener">
+    <span class="wa-ico">📱</span>一鍵 WhatsApp 下單
+  </a>
+  <div class="wa-contact">
+    聯誼會 WhatsApp: <a href="https://wa.me/85268198761" target="_blank" rel="noopener">6819 8761</a>
+  </div>
+  <div class="wa-note" id="waNote">按鈕會自動帶入你已選的餐點及合計金額</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="co">© 2026 銳港合營有限公司 · 九巴員工優惠清單</div>
+  優惠受條款及細則約束，數量有限，先到先得<br>
+  所有價格以港元（HK$）計算
+</footer>
+
+<script>
+var orders = {};   // id -> qty
+var prices = {A:60, B:65, C:65, D:55, E:60, F:50};
+var names  = {
+  A:'韓國泡菜烤牛肉飯',
+  B:'能量三文魚能量碗',
+  C:'照燒牛胸肉能量碗',
+  D:'照燒雞腿排飯',
+  E:'黑椒豬扒牛仔骨能量飯',
+  F:'和風照燒雞髀能量飯'
+};
+var WA_NUMBER = '85268198761';
+
+function toggleOrder(id, btn) {
+  var card = btn.closest('.card');
+  var qtyEl = card.querySelector('.qty-stepper');
+
+  if (orders[id]) {
+    // Toggle off
+    delete orders[id];
+    btn.classList.remove('added');
+    btn.textContent = '買';
+    qtyEl.classList.remove('show');
+  } else {
+    orders[id] = 1;
+    btn.classList.add('added');
+    btn.textContent = '已選 ✓';
+    qtyEl.classList.add('show');
+    document.getElementById('qval-' + id).textContent = '1';
+  }
+  updateSummary();
+}
+
+function changeQty(id, delta) {
+  if (!orders[id]) return;
+  var newQty = orders[id] + delta;
+  if (newQty < 1) return;       // minimum 1
+  if (newQty > 99) return;      // maximum 99
+  orders[id] = newQty;
+  document.getElementById('qval-' + id).textContent = newQty;
+  updateSummary();
+}
+
+function updateSummary() {
+  var count = 0, total = 0;
+  for (var k in orders) {
+    count += orders[k];
+    total += orders[k] * prices[k];
+  }
+  var bar = document.getElementById('summaryBar');
+  if (count > 0) {
+    bar.classList.add('show');
+  } else {
+    bar.classList.remove('show');
+  }
+  document.getElementById('selCount').textContent = count;
+  document.getElementById('selTotal').textContent = '$' + total;
+  updateWhatsApp(count, total);
+}
+
+// Build the WhatsApp deep link with the current order pre-filled
+function updateWhatsApp(count, total) {
+  var waBtn = document.getElementById('waBtn');
+  var note = document.getElementById('waNote');
+
+  if (count === 0) {
+    waBtn.href = 'https://wa.me/' + WA_NUMBER;
+    note.textContent = '按鈕會自動帶入你已選的餐點及合計金額';
+    var waQuick0 = document.getElementById('waQuick');
+    if (waQuick0) waQuick0.href = 'https://wa.me/' + WA_NUMBER;
+    return;
+  }
+
+  var lines = ['幸福稻禾能量飯 訂餐', '------------------'];
+  var ids = Object.keys(orders).sort();
+  for (var i = 0; i < ids.length; i++) {
+    var id = ids[i];
+    var q = orders[id];
+    lines.push(id + '餐 ' + names[id] + ' × ' + q + '  =  $' + (q * prices[id]));
+  }
+  lines.push('------------------');
+  lines.push('合共 ' + count + ' 盒，總計 HK$' + total);
+
+  waBtn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+  note.textContent = '已帶入 ' + count + ' 盒／合計 $' + total + '，點擊即送出訂單';
+
+  var waQuick = document.getElementById('waQuick');
+  if (waQuick) {
+    waQuick.href = waBtn.href;
+  }
+}
+</script>
+</body>
+</html>
