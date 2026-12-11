@@ -39,6 +39,36 @@
   .wa-contact a:hover{text-decoration:underline}
   .wa-note{font-size:12px;color:#7c878e;margin-top:10px}
 
+  /* ===== CONTACT FORM ===== */
+  .contact-form{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;padding:26px 30px 30px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .contact-form h3{font-size:17px;font-weight:bold;color:#3a2e1f;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+  .form-field{display:flex;flex-direction:column}
+  .form-field.full{grid-column:1/-1}
+  .form-field label{font-size:13.5px;color:#5a4f3c;margin-bottom:6px;font-weight:bold}
+  .form-field label .req{color:#e87d2d}
+  .form-field input,.form-field select,.form-field textarea{
+    width:100%;padding:11px 14px;border:1px solid #ddd5c6;border-radius:8px;font-size:14px;
+    font-family:inherit;color:#3a2e1f;background:#fff;transition:border-color .2s,box-shadow .2s}
+  .form-field input::placeholder,.form-field textarea::placeholder{color:#b5aa96}
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+    outline:none;border-color:#5a8c48;box-shadow:0 0 0 3px rgba(90,140,72,.12)}
+  .form-field select{appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%239a8a6e' d='M6 8 0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  .form-field textarea{resize:vertical;min-height:76px}
+  .form-err{display:none;color:#c0392b;font-size:12px;margin-top:5px}
+  .form-field.error input,.form-field.error select,.form-field.error textarea{border-color:#c0392b}
+  .form-field.error .form-err{display:block}
+  .form-submit{margin-top:24px;text-align:center}
+  .form-submit .btn{padding:14px 44px;font-size:16px;background:#25D366;color:#0f1418}
+  .form-submit .btn:hover{background:#20bd5a}
+  .form-submit .btn:disabled{background:#b9c3c9;cursor:not-allowed}
+  .form-hint{font-size:12px;color:#9a8a6e;margin-top:12px}
+
+  @media(max-width:700px){
+    .form-grid{grid-template-columns:1fr}
+    .contact-form{padding:20px 18px 24px}
+  }
+
   /* ===== FOOTER ===== */
   footer{background:#0f1418;color:#8d979e;text-align:center;padding:22px 20px 26px;font-size:12.5px;line-height:1.9;margin-bottom:60px;border-top:1px solid #22282d}
   footer .co{color:#b9c3c9;font-weight:bold;font-size:13px;margin-bottom:6px}
@@ -354,6 +384,46 @@
   </div>
 </div>
 
+<!-- CONTACT FORM -->
+<div class="wrap" style="padding:0 16px 30px">
+  <div class="contact-form">
+    <h3>📝 聯絡資料（落單必填）</h3>
+    <form id="orderForm" onsubmit="return submitOrder(event)">
+      <div class="form-grid">
+        <div class="form-field" id="f-name">
+          <label for="in-name">姓名 Name <span class="req">*</span></label>
+          <input type="text" id="in-name" placeholder="請輸入您的姓名" autocomplete="name">
+          <span class="form-err">請輸入姓名</span>
+        </div>
+        <div class="form-field" id="f-phone">
+          <label for="in-phone">電話 Phone <span class="req">*</span></label>
+          <input type="tel" id="in-phone" placeholder="請輸入聯絡電話" autocomplete="tel">
+          <span class="form-err">請輸入聯絡電話</span>
+        </div>
+        <div class="form-field" id="f-delivery">
+          <label for="in-delivery">取貨方式 Delivery <span class="req">*</span></label>
+          <select id="in-delivery">
+            <option value="">請選擇取貨方式</option>
+            <option value="門市自取">門市自取</option>
+            <option value="送貨到府">送貨到府</option>
+            <option value="公司派送">公司派送</option>
+          </select>
+          <span class="form-err">請選擇取貨方式</span>
+        </div>
+        <div class="form-field" id="f-remark">
+          <label for="in-remark">備註 Remarks（選填）</label>
+          <input type="text" id="in-remark" placeholder="如有特別要求請註明">
+          <span class="form-err"></span>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn" id="submitBtn">📱 送出訂單（WhatsApp）</button>
+        <div class="form-hint">送出後會開啟 WhatsApp，並自動帶入您的餐點、數量、金額及聯絡資料</div>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- WHATSAPP ORDER -->
 <div class="wa-section">
   <div class="wa-title">WhatsApp 落單</div>
@@ -446,7 +516,20 @@ function updateWhatsApp(count, total) {
     return;
   }
 
-  var lines = ['幸福稻禾能量飯 訂餐', '------------------'];
+  var url = buildWaUrl(count, total);
+  waBtn.href = url;
+  note.textContent = '已帶入 ' + count + ' 盒／合計 $' + total + '，點擊即送出訂單';
+
+  var waQuick = document.getElementById('waQuick');
+  if (waQuick) {
+    waQuick.href = url;
+  }
+}
+
+// Assemble the full order message (items + contact info) and return the wa.me URL
+function buildWaUrl(count, total) {
+  var lines = ['幸福稻禾能量飯 訂單', '=================='];
+
   var ids = Object.keys(orders).sort();
   for (var i = 0; i < ids.length; i++) {
     var id = ids[i];
@@ -456,14 +539,102 @@ function updateWhatsApp(count, total) {
   lines.push('------------------');
   lines.push('合共 ' + count + ' 盒，總計 HK$' + total);
 
-  waBtn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-  note.textContent = '已帶入 ' + count + ' 盒／合計 $' + total + '，點擊即送出訂單';
+  // Contact details
+  var name = document.getElementById('in-name').value.trim();
+  var phone = document.getElementById('in-phone').value.trim();
+  var delivery = document.getElementById('in-delivery').value;
+  var remark = document.getElementById('in-remark').value.trim();
 
-  var waQuick = document.getElementById('waQuick');
-  if (waQuick) {
-    waQuick.href = waBtn.href;
+  if (name || phone || delivery || remark) {
+    lines.push('');
+    lines.push('【聯絡資料】');
+    if (name) lines.push('姓名：' + name);
+    if (phone) lines.push('電話：' + phone);
+    if (delivery) lines.push('取貨方式：' + delivery);
+    if (remark) lines.push('備註：' + remark);
+  }
+
+  lines.push('');
+  lines.push('（需提前 72 小時下單，飯盒請保持 0-4°C 冷藏）');
+
+  return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+}
+
+// ---------- FORM VALIDATION & SUBMIT ----------
+function setError(fieldId, show, msg) {
+  var el = document.getElementById(fieldId);
+  if (show) {
+    el.classList.add('error');
+    if (msg) el.querySelector('.form-err').textContent = msg;
+  } else {
+    el.classList.remove('error');
   }
 }
+
+function validateForm() {
+  var name = document.getElementById('in-name').value.trim();
+  var phone = document.getElementById('in-phone').value.trim();
+  var delivery = document.getElementById('in-delivery').value;
+
+  var ok = true;
+
+  if (!name) { setError('f-name', true, '請輸入姓名'); ok = false; }
+  else setError('f-name', false);
+
+  // Basic HK phone check: 8 digits, allow spaces / dashes / +852 prefix
+  var digits = phone.replace(/[\s\-()]/g, '').replace(/^\+?852/, '');
+  if (!phone) { setError('f-phone', true, '請輸入聯絡電話'); ok = false; }
+  else if (!/^\d{8}$/.test(digits)) { setError('f-phone', true, '請輸入有效的 8 位電話號碼'); ok = false; }
+  else setError('f-phone', false);
+
+  if (!delivery) { setError('f-delivery', true, '請選擇取貨方式'); ok = false; }
+  else setError('f-delivery', false);
+
+  return ok;
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+
+  // Must have picked at least one box
+  var count = 0, total = 0;
+  for (var k in orders) { count += orders[k]; total += orders[k] * prices[k]; }
+  if (count === 0) {
+    alert('請先選擇餐點及數量');
+    document.getElementById('menuGrid').scrollIntoView({ behavior: 'smooth' });
+    return false;
+  }
+
+  // Minimum 15 boxes per order
+  if (count < 15) {
+    if (!confirm('混款每次最少 15 盒起訂，目前為 ' + count + ' 盒。\n仍要繼續落單嗎？')) {
+      return false;
+    }
+  }
+
+  if (!validateForm()) {
+    var firstErr = document.querySelector('.form-field.error input, .form-field.error select');
+    if (firstErr) firstErr.focus();
+    return false;
+  }
+
+  // Open WhatsApp with the full order
+  window.open(buildWaUrl(count, total), '_blank');
+  return false;
+}
+
+// Live-clear errors while typing
+['in-name', 'in-phone', 'in-delivery', 'in-remark'].forEach(function (id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var ev = (el.tagName === 'SELECT') ? 'change' : 'input';
+  el.addEventListener(ev, function () {
+    var wrap = el.closest('.form-field');
+    if (wrap && wrap.classList.contains('error') && el.value.trim()) {
+      wrap.classList.remove('error');
+    }
+  });
+});
 </script>
 </body>
 </html>
