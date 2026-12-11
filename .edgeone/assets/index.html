@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>九巴員工優惠清單 | Polyport Cooperation Limited</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+            color: #fff;
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M30 30c0-5.523-4.477-10-10-10s-10 4.477-10 10 4.477 10 10 10 10-4.477 10-10zm10 0c0-5.523-4.477-10-10-10s-10 4.477-10 10 4.477 10 10 10 10-4.477 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .company-name {
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0.95;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .company-name strong {
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 12px;
+            position: relative;
+        }
+
+        /* Order Summary Bar */
+        .summary-bar {
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .summary-bar .left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-bar .cart-icon {
+            font-size: 1.3rem;
+        }
+
+        .summary-bar .item-count {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .summary-bar .item-count span {
+            font-weight: 700;
+            color: #c41e3a;
+            font-size: 1.1rem;
+        }
+
+        .summary-bar .total {
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .summary-bar .total .amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #c41e3a;
+        }
+
+        .summary-bar .total .amount.strike {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Product List */
+        .products {
+            padding: 25px;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: #c41e3a;
+            box-shadow: 0 8px 25px rgba(196, 30, 58, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .product-card.selected {
+            border-color: #c41e3a;
+            background: linear-gradient(to right, #fff5f6, #fff);
+        }
+
+        .product-card.selected::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: #c41e3a;
+            border-radius: 16px 0 0 16px;
+        }
+
+        .product-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .product-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 14px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid #f0f0f0;
+            background: #fff;
+        }
+
+        .product-info {
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .price-tag {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #c41e3a;
+        }
+
+        .price-original {
+            font-size: 0.95rem;
+            color: #aaa;
+            text-decoration: line-through;
+        }
+
+        .price-off {
+            background: #c41e3a;
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .price-note {
+            font-size: 0.8rem;
+            color: #e67e22;
+            font-weight: 600;
+        }
+
+        /* Toggle Switch */
+        .toggle {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .toggle-label {
+            font-size: 0.7rem;
+            color: #aaa;
+            font-weight: 600;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 56px;
+            height: 30px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ddd;
+            transition: 0.3s;
+            border-radius: 30px;
+        }
+
+        .slider::before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        input:checked + .slider {
+            background-color: #c41e3a;
+        }
+
+        input:checked + .slider::before {
+            transform: translateX(26px);
+        }
+
+        /* Quantity Controls */
+        .qty-controls {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .product-card.selected .qty-controls {
+            display: flex;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            background: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #c41e3a;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .qty-btn:hover {
+            border-color: #c41e3a;
+            background: #fff5f6;
+        }
+
+        .qty-display {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #333;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .qty-label {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .qty-subtotal {
+            font-size: 0.8rem;
+            color: #c41e3a;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        .order-btn {
+            display: inline-block;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 40px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 15px 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            cursor: pointer;
+            border: none;
+        }
+
+        .order-btn:hover {
+            background: #1da851;
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .order-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        .contact-info strong {
+            color: #25D366;
+        }
+
+        .disclaimer {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+
+        .selected-list {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .selected-list-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .selected-item {
+            font-size: 0.82rem;
+            color: #555;
+            padding: 3px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .selected-item .item-price {
+            font-weight: 700;
+            color: #c41e3a;
+        }
+
+        .selected-empty {
+            font-size: 0.82rem;
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 0 25px 20px;
+        }
+
+        .contact-form-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            color: #666;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border-color 0.2s ease;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #c41e3a;
+        }
+
+        .form-group input::placeholder {
+            color: #bbb;
+        }
+
+        .alert {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin: 0 25px 15px;
+            font-size: 0.82rem;
+            color: #856404;
+            text-align: center;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert.hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .product-card {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .toggle {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .summary-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .title {
+                font-size: 1.5rem;
+            }
+
+            .company-name strong {
+                font-size: 1.3rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="company-name"><strong>Polyport Cooperation Limited</strong></div>
+        <div class="title">九巴員工優惠清單</div>
+        <div class="subtitle">KMB Staff Exclusive Offers</div>
+        <div class="badge">員工專享 · 自由選購</div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="summary-bar">
+        <div class="left">
+            <span class="cart-icon">🛒</span>
+            <div class="item-count">已選購 <span id="cartCount">0</span> 項</div>
+        </div>
+        <div class="total">
+            原價 <span class="amount strike" id="originalTotal" style="display:none;">$0</span>
+            &nbsp; 優惠價 <span class="amount" id="totalAmount">$0</span>
+        </div>
+    </div>
+
+    <!-- Products -->
+    <div class="products">
+
+        <!-- 1. 細搓手液 -->
+        <div class="product-card" data-id="1" data-price="20" data-original="20">
+            <div class="product-icon" style="background: #e3f2fd;">🧴</div>
+            <div class="product-info">
+                <div class="product-name">搓手液（細）</div>
+                <div class="product-desc">Hand Sanitizer - Small</div>
+                <div class="product-price">
+                    <span class="price-tag">$20</span>
+                </div>
+                <div class="qty-controls" data-id="1">
+                    <span class="qty-label">數量</span>
+                    <button class="qty-btn qty-minus" data-id="1">-</button>
+                    <span class="qty-display" id="qty-1">1</span>
+                    <button class="qty-btn qty-plus" data-id="1">+</button>
+                    <span class="qty-subtotal" id="subtotal-1">$20</span>
+                </div>
+            </div>
+            <div class="toggle">
+                <span class="toggle-label">選購</span>
+                <label class="switch">
+                    <input type="checkbox" class="product-toggle" data-id="1" data-name="搓手液（細）" data-price="20" data-original="20">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 2. 大搓手液 -->
+        <div class="product-card" data-id="2" data-price="100" data-original="100">
+            <div class="product-icon" style="background: #e8f5e9;">🧴</div>
+            <div class="product-info">
+                <div class="product-name">搓手液（大）</div>
+                <div class="product-desc">Hand Sanitizer - Large</div>
+                <div class="product-price">
+                    <span class="price-tag">$100</span>
+                </div>
+                <div class="qty-controls" data-id="2">
+                    <span class="qty-label">數量</span>
+                    <button class="qty-btn qty-minus" data-id="2">-</button>
+                    <span class="qty-display" id="qty-2">1</span>
+                    <button class="qty-btn qty-plus" data-id="2">+</button>
+                    <span class="qty-subtotal" id="subtotal-2">$100</span>
+                </div>
+            </div>
+            <div class="toggle">
+                <span class="toggle-label">選購</span>
+                <label class="switch">
+                    <input type="checkbox" class="product-toggle" data-id="2" data-name="搓手液（大）" data-price="100" data-original="100">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 3. 滾水6腳鮮香素椒醬 -->
+        <div class="product-card" data-id="3" data-price="88" data-original="88">
+            <img src="chili-sauce.png" alt="滾水6腳鮮香素椒醬" class="product-img">
+            <div class="product-info">
+                <div class="product-name">滾水6腳鮮香素椒醬</div>
+                <div class="product-desc">Vegetarian Chili Sauce</div>
+                <div class="product-price">
+                    <span class="price-tag">$88</span>
+                    <span class="price-note">3支 $120</span>
+                </div>
+                <div class="qty-controls" data-id="3">
+                    <span class="qty-label">數量</span>
+                    <button class="qty-btn qty-minus" data-id="3">-</button>
+                    <span class="qty-display" id="qty-3">1</span>
+                    <button class="qty-btn qty-plus" data-id="3">+</button>
+                    <span class="qty-subtotal" id="subtotal-3">$88</span>
+                </div>
+            </div>
+            <div class="toggle">
+                <span class="toggle-label">選購</span>
+                <label class="switch">
+                    <input type="checkbox" class="product-toggle" data-id="3" data-name="滾水6腳鮮香素椒醬" data-price="88" data-original="88">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 4. 岩鹽 -->
+        <div class="product-card" data-id="4" data-price="30" data-original="30">
+            <img src="salt.png" alt="100%天然認證喜馬拉雅粉紅岩鹽" class="product-img">
+            <div class="product-info">
+                <div class="product-name">100%天然認證喜馬拉雅粉紅岩鹽</div>
+                <div class="product-desc">Himalayan Pink Salt</div>
+                <div class="product-price">
+                    <span class="price-tag">$30</span>
+                </div>
+                <div class="qty-controls" data-id="4">
+                    <span class="qty-label">數量</span>
+                    <button class="qty-btn qty-minus" data-id="4">-</button>
+                    <span class="qty-display" id="qty-4">1</span>
+                    <button class="qty-btn qty-plus" data-id="4">+</button>
+                    <span class="qty-subtotal" id="subtotal-4">$30</span>
+                </div>
+            </div>
+            <div class="toggle">
+                <span class="toggle-label">選購</span>
+                <label class="switch">
+                    <input type="checkbox" class="product-toggle" data-id="4" data-name="100%天然認證喜馬拉雅粉紅岩鹽" data-price="30" data-original="30">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 5. Clarins 蓮花護理油 -->
+        <div class="product-card" data-id="5" data-price="350" data-original="500">
+            <img src="clarins-oil.png" alt="Clarins 蓮花護理油" class="product-img">
+            <div class="product-info">
+                <div class="product-name">Clarins 蓮花護理油</div>
+                <div class="product-desc">Clarins Lotus Face Treatment Oil</div>
+                <div class="product-price">
+                    <span class="price-tag">$350</span>
+                    <span class="price-original">$500</span>
+                    <span class="price-off">7折</span>
+                </div>
+                <div class="qty-controls" data-id="5">
+                    <span class="qty-label">數量</span>
+                    <button class="qty-btn qty-minus" data-id="5">-</button>
+                    <span class="qty-display" id="qty-5">1</span>
+                    <button class="qty-btn qty-plus" data-id="5">+</button>
+                    <span class="qty-subtotal" id="subtotal-5">$350</span>
+                </div>
+            </div>
+            <div class="toggle">
+                <span class="toggle-label">選購</span>
+                <label class="switch">
+                    <input type="checkbox" class="product-toggle" data-id="5" data-name="Clarins 蓮花護理油" data-price="350" data-original="500">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Selected Items List -->
+    <div style="padding: 0 25px 5px;">
+        <div class="selected-list" id="selectedList">
+            <div class="selected-list-title">📋 已選購清單</div>
+            <div class="selected-empty">尚未選購任何產品，請開啟上方開關選購</div>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form">
+        <div class="contact-form-title">📝 聯絡資料（落單必填）</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>姓名 Name</label>
+                <input type="text" id="custName" placeholder="請輸入您的姓名">
+            </div>
+            <div class="form-group">
+                <label>電話 Phone</label>
+                <input type="text" id="custPhone" placeholder="請輸入聯絡電話">
+            </div>
+        </div>
+        <div class="form-row" style="margin-top: 12px;">
+            <div class="form-group">
+                <label>取貨方式 Delivery</label>
+                <select id="deliveryMethod">
+                    <option value="">請選擇取貨方式</option>
+                    <option value="自取">自行取貨</option>
+                    <option value="巴士站交收">巴士站交收</option>
+                    <option value="SF到付">SF到付（順豐到付）</option>
+                    <option value="其他">其他（請備註）</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>備註 Remarks（選填）</label>
+                <input type="text" id="custRemarks" placeholder="如有特別要求請註明">
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert -->
+    <div class="alert hidden" id="alertBox"></div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div style="font-size: 0.95rem; color: #ccc; margin-bottom: 5px;">WhatsApp 落單</div>
+        <button class="order-btn" id="sendOrderBtn">📱 一鍵 WhatsApp 下單</button>
+        <div class="contact-info">
+            聯誼會 WhatsApp: <strong>5620 7644</strong>
+        </div>
+        <div class="disclaimer">
+            &copy; 2026 Polyport Cooperation Limited &middot; 九巴員工優惠清單<br>
+            優惠受條款及細則約束，數量有限，先到先得<br>
+            所有價格以港元（HK$）計算
+        </div>
+    </div>
+</div>
+
+<script>
+    const WHATSAPP_NUMBER = '85256207644';
+    const toggles = document.querySelectorAll('.product-toggle');
+    const cartCount = document.getElementById('cartCount');
+    const totalAmount = document.getElementById('totalAmount');
+    const originalTotal = document.getElementById('originalTotal');
+    const selectedList = document.getElementById('selectedList');
+    const productCards = document.querySelectorAll('.product-card');
+    const qtyBtns = document.querySelectorAll('.qty-btn');
+    const sendOrderBtn = document.getElementById('sendOrderBtn');
+    const alertBox = document.getElementById('alertBox');
+
+    // Quantity state
+    const quantities = {1:1, 2:1, 3:1, 4:1, 5:1};
+
+    function updateSummary() {
+        let count = 0;
+        let total = 0;
+        let original = 0;
+        let items = [];
+
+        toggles.forEach(toggle => {
+            const id = toggle.dataset.id;
+            if (toggle.checked) {
+                const qty = quantities[id];
+                count += qty;
+                const price = parseInt(toggle.dataset.price);
+                const orig = parseInt(toggle.dataset.original);
+                total += price * qty;
+                original += orig * qty;
+                items.push({
+                    name: toggle.dataset.name,
+                    price: price,
+                    original: orig,
+                    qty: qty,
+                    subtotal: price * qty
+                });
+            }
+        });
+
+        cartCount.textContent = count;
+        totalAmount.textContent = '$' + total;
+
+        if (original !== total) {
+            originalTotal.style.display = 'inline';
+            originalTotal.textContent = '$' + original;
+        } else {
+            originalTotal.style.display = 'none';
+        }
+
+        // Update selected list
+        if (items.length === 0) {
+            selectedList.innerHTML = '<div class="selected-list-title">📋 已選購清單</div><div class="selected-empty">尚未選購任何產品，請開啟上方開關選購</div>';
+        } else {
+            let html = '<div class="selected-list-title">📋 已選購清單</div>';
+            items.forEach(item => {
+                const savings = (item.original - item.price) * item.qty;
+                const saveText = savings > 0 ? ' <span style="color:#27ae50;font-size:0.75rem;">(省$' + savings + ')</span>' : '';
+                const qtyText = item.qty > 1 ? ' x' + item.qty : '';
+                html += '<div class="selected-item"><span>' + item.name + qtyText + saveText + '</span><span class="item-price">$' + item.subtotal + '</span></div>';
+            });
+            html += '<div style="margin-top:10px;padding-top:10px;border-top:1px dashed #ddd;display:flex;justify-content:space-between;font-weight:700;color:#c41e3a;font-size:0.9rem;"><span>合計</span><span>$' + total + '</span></div>';
+            selectedList.innerHTML = html;
+        }
+
+        // Update card highlight & subtotals
+        productCards.forEach(card => {
+            const toggle = card.querySelector('.product-toggle');
+            const id = toggle.dataset.id;
+            if (toggle.checked) {
+                card.classList.add('selected');
+            } else {
+                card.classList.remove('selected');
+            }
+            // Update subtotal display
+            const subtotalEl = document.getElementById('subtotal-' + id);
+            const price = parseInt(toggle.dataset.price);
+            const qty = quantities[id];
+            if (subtotalEl) {
+                subtotalEl.textContent = '$' + (price * qty);
+            }
+        });
+    }
+
+    // Quantity buttons
+    qtyBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const id = this.dataset.id;
+            if (this.classList.contains('qty-plus')) {
+                quantities[id] = Math.min(99, quantities[id] + 1);
+            } else if (this.classList.contains('qty-minus')) {
+                quantities[id] = Math.max(1, quantities[id] - 1);
+            }
+            document.getElementById('qty-' + id).textContent = quantities[id];
+            updateSummary();
+        });
+    });
+
+    // Reset quantity when toggled off
+    toggles.forEach(toggle => {
+        toggle.addEventListener('change', function() {
+            if (!this.checked) {
+                const id = this.dataset.id;
+                quantities[id] = 1;
+                document.getElementById('qty-' + id).textContent = '1';
+            }
+            updateSummary();
+        });
+    });
+
+    // Show alert
+    function showAlert(msg) {
+        alertBox.textContent = msg;
+        alertBox.classList.remove('hidden');
+        alertBox.classList.add('show');
+        // Auto-hide after 4 seconds
+        setTimeout(() => {
+            alertBox.classList.add('hidden');
+            alertBox.classList.remove('show');
+        }, 4000);
+    }
+
+    // Send order via WhatsApp
+    sendOrderBtn.addEventListener('click', function() {
+        // Collect selected items
+        let items = [];
+        let total = 0;
+
+        toggles.forEach(toggle => {
+            if (toggle.checked) {
+                const id = toggle.dataset.id;
+                const qty = quantities[id];
+                const price = parseInt(toggle.dataset.price);
+                items.push({
+                    name: toggle.dataset.name,
+                    qty: qty,
+                    subtotal: price * qty
+                });
+                total += price * qty;
+            }
+        });
+
+        // Validate
+        if (items.length === 0) {
+            showAlert('⚠️ 請至少選擇一項產品');
+            return;
+        }
+
+        const custName = document.getElementById('custName').value.trim();
+        const custPhone = document.getElementById('custPhone').value.trim();
+        const deliveryMethod = document.getElementById('deliveryMethod').value;
+        const custRemarks = document.getElementById('custRemarks').value.trim();
+
+        if (!custName) {
+            showAlert('⚠️ 請填寫姓名');
+            return;
+        }
+        if (!custPhone) {
+            showAlert('⚠️ 請填寫聯絡電話');
+            return;
+        }
+        if (!deliveryMethod) {
+            showAlert('⚠️ 請選擇取貨方式');
+            return;
+        }
+
+        // Build WhatsApp message
+        let msg = '*九巴員工優惠清單 - 訂單*\n';
+        msg += 'Polyport Cooperation Limited\n';
+        msg += '━━━━━━━━━━━━━━\n\n';
+        msg += '*訂購產品：*\n';
+        items.forEach((item, i) => {
+            msg += (i+1) + '. ' + item.name + '\n';
+            msg += '   數量：' + item.qty + ' 支\n';
+            msg += '   小計：$' + item.subtotal + '\n\n';
+        });
+        msg += '━━━━━━━━━━━━━━\n';
+        msg += '*總數量：' + items.reduce((s, i) => s + i.qty, 0) + ' 支*\n';
+        msg += '*總計：$' + total + '*\n\n';
+        msg += '━━━━━━━━━━━━━━\n';
+        msg += '*聯絡資料：*\n';
+        msg += '姓名：' + custName + '\n';
+        msg += '電話：' + custPhone + '\n';
+        msg += '取貨方式：' + deliveryMethod + '\n';
+        if (custRemarks) {
+            msg += '備註：' + custRemarks + '\n';
+        }
+        msg += '\n━━━━━━━━━━━━━━\n';
+        msg += '請確認訂單，謝謝！';
+
+        // Encode and open WhatsApp
+        const encodedMsg = encodeURIComponent(msg);
+        const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodedMsg;
+        window.open(waUrl, '_blank');
+    });
+
+    // Initialize
+    updateSummary();
+</script>
+
+</body>
+</html>
